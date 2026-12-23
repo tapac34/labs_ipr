@@ -1,0 +1,25 @@
+include:
+  - project: 'taras-podolyako/ci-templates'
+    ref: 'v1.0'
+    file:
+      - 'templates/unit.yml'
+      - 'templates/integration.yml'
+      - 'templates/build.yml'
+      - 'templates/check.yml'
+
+stages:
+  - test
+  - build
+  - check
+
+unit:
+  extends: .unit_template
+
+integration:
+  extends: .integration_template
+
+build:
+  extends: .build_template
+
+check:
+  extends: .check_template

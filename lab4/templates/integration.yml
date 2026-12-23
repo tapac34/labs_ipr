@@ -1,0 +1,7 @@
+.integration_template:
+  stage: test
+  image: python:3.12-alpine
+  before_script:
+    - pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
+  script:
+    - pytest tests/test_integration.py -v

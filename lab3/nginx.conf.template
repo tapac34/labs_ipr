@@ -1,0 +1,15 @@
+upstream backends {
+    zone backends 64k;
+    server backend-1:${PORT};
+    server backend-2:${PORT};
+}
+
+server {
+    listen 80;
+
+    location / {
+        proxy_pass http://backends;
+        proxy_connect_timeout 2s;
+        proxy_next_upstream error timeout;
+    }
+}
